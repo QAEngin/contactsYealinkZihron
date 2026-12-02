@@ -170,6 +170,7 @@ td:first-child {
 
 #notice {
     margin-block: 0.85rem;
+    overflow-wrap: anywhere;
 }
 
 #notice.success-notice {

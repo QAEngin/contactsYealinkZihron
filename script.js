@@ -1,4 +1,4 @@
-const fileLink = document.querySelector("#file-link");
+const fileUrl = "https://raw.githubusercontent.com/QAEngin/contactsYealinkZihron/main/Yealink_Zihron.html";
 const addContact = document.querySelector("#add-contact");
 const contentsUrl = "https://api.github.com/repos/QAEngin/contactsYealinkZihron/contents/Yealink_Zihron.html";
 const branch = "main";
@@ -116,7 +116,7 @@ async function loadContacts() {
     retryLoad.hidden = true;
     listStatus.textContent = "טוען אנשי קשר…";
     try {
-        const response = await fetch(fileLink.href, { cache: "no-store" });
+        const response = await fetch(fileUrl, { cache: "no-store" });
         if (!response.ok) throw new Error();
         contacts = parseDirectory(await response.text());
         renderContacts();
@@ -339,10 +339,10 @@ editor.addEventListener("close", () => {
 });
 document.querySelector("#copy-link").addEventListener("click", async () => {
     try {
-        await navigator.clipboard.writeText(fileLink.href);
+        await navigator.clipboard.writeText(fileUrl);
         showNotice("הקישור לקובץ Yealink הועתק.");
     } catch {
-        showNotice("העתקת הקישור נכשלה. אפשר להעתיק את הכתובת מכפתור פתיחת הקובץ.");
+        showNotice(`העתקת הקישור נכשלה. אפשר להעתיק את הכתובת ידנית. ${fileUrl}`);
     }
 });
 
