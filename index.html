@@ -1,32 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZihronYakov Contact List Download</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+    <title>ספר טלפונים | זכרון יעקב</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
+    <main>
+        <header class="page-header">
+            <div>
+                <p class="location">זכרון יעקב</p>
+                <h1>ספר טלפונים</h1>
+            </div>
+            <div class="actions">
+                <button type="button" id="add-contact" disabled>הוספת איש קשר</button>
+                <a class="button secondary" id="file-link" href="https://raw.githubusercontent.com/QAEngin/contactsYealinkZihron/main/Yealink_Zihron.html" target="_blank" rel="noopener noreferrer">פתיחת קובץ Yealink</a>
+                <button type="button" class="secondary" id="copy-link">העתקת קישור</button>
+            </div>
+        </header>
+        <p id="notice" role="status"></p>
+        <section class="directory" aria-label="רשימת אנשי קשר">
+            <div class="toolbar">
+                <label for="search">חיפוש לפי שם או שלוחה</label>
+                <input id="search" type="search" placeholder="לדוגמה, כרמלה או 207" dir="auto">
+                <p id="list-status" role="status">טוען אנשי קשר…</p>
+                <button id="retry-load" type="button" class="secondary" hidden>טעינה מחדש</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col" id="name-column" aria-sort="ascending"><button id="sort-name" type="button">שם נציג <span aria-hidden="true">↑</span></button></th>
+                        <th scope="col" id="extension-column"><button id="sort-extension" type="button">שלוחה <span aria-hidden="true"></span></button></th>
+                    </tr>
+                </thead>
+                <tbody id="contacts"></tbody>
+            </table>
+        </section>
+    </main>
 
-<div class="container">
-    <div class="card">
-        <h1>ZihronYakov Contact List Download</h1>
-        <p>Click below to download your latest contacts file.</p>
-
-        <button class="download-btn" onclick="openURL()">
-            Download Contacts
-        </button>
-
-        <div class="url-box">
-            <span class="copy-link" id="fileUrl" onclick="openURL()">
-                https://raw.githubusercontent.com/QAEngin/contactsYealinkZihron/main/Yealink_Zihron.html
-            </span>
-            <button class="copy-btn" onclick="copyToClipboard()">Copy</button>
-        </div>
-    </div>
-</div>
-
-<script src="script.js"></script>
-
+    <dialog id="editor" aria-labelledby="edit-title">
+        <form id="edit-form">
+            <h2 id="edit-title">עריכת שם נציג</h2>
+            <p id="existing-extension">שלוחה <bdi id="edit-extension"></bdi></p>
+            <label for="edit-name">שם נציג</label>
+            <input id="edit-name" type="text" dir="auto" required autofocus>
+            <div id="new-extension-field" hidden>
+                <label for="new-extension">שלוחה חדשה</label>
+                <input id="new-extension" type="text" inputmode="numeric" dir="ltr" disabled>
+            </div>
+            <div id="token-section">
+                <label for="github-token">אסימון GitHub</label>
+                <input id="github-token" type="password" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="token-help">
+                <p id="token-help">האסימון נשמר בזיכרון עד לרענון או סגירת הדף. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">יצירת אסימון</a></p>
+            </div>
+            <p id="edit-status" role="status"></p>
+            <div class="actions">
+                <button type="submit" id="save-name">שמירה ב־GitHub</button>
+                <button type="button" class="secondary" id="cancel-edit">ביטול</button>
+            </div>
+        </form>
+    </dialog>
 </body>
 </html>
