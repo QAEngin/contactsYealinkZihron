@@ -121,7 +121,7 @@ async function loadContacts() {
         contacts = parseDirectory(await response.text());
         renderContacts();
     } catch {
-        listStatus.textContent = "טעינת אנשי הקשר מ־GitHub נכשלה.";
+        listStatus.textContent = "טעינת אנשי הקשר מ־משרת נכשלה.";
         retryLoad.hidden = false;
     } finally {
         addContact.disabled = false;
